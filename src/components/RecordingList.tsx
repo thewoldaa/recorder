@@ -50,9 +50,15 @@ export function RecordingList({ recordings, onPlay, onDelete }: RecordingListPro
             </button>
             <div className="min-w-0">
               <p className="font-medium text-sm truncate">{rec.name}</p>
-              <p className="text-xs text-muted mt-0.5">
-                {formatDuration(rec.durationMs)} · {formatSize(rec.blobSize)} · {formatDate(rec.createdAt)}
-              </p>
+              <div className="flex items-center gap-2 text-xs text-muted mt-0.5">
+                {rec.streamerName && <span className="text-accent">{rec.streamerName}</span>}
+                {rec.streamerName && <span>·</span>}
+                <span>{formatDuration(rec.durationMs)}</span>
+                <span>·</span>
+                <span>{formatSize(rec.blobSize)}</span>
+                <span>·</span>
+                <span>{formatDate(rec.createdAt)}</span>
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-1 flex-shrink-0">

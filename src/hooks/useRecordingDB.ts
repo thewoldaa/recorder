@@ -9,6 +9,7 @@ const DB_VERSION = 1;
 export interface RecordingMeta {
   id: string;
   name: string;
+  streamerName: string;
   durationMs: number;
   createdAt: string;
   blobSize: number;

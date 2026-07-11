@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Record — Screen Recorder",
-  description: "Record your screen with audio directly in the browser. Free, no uploads, everything stays on your device.",
+  title: "Stream Recorder — Record & Track Streamer Sessions",
+  description: "Record streamer sessions at 720p. Auto-download, auto-track, max 1 hour per session. All data stays on your device.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -12,7 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col">
         <nav className="border-b" style={{borderColor: "var(--border)"}}>
           <div className="container flex items-center justify-between py-3">
-            <a href="/" className="font-bold text-lg">Record</a>
+            <a href="/" className="font-bold text-lg">Stream Recorder</a>
             <a href="/history" className="text-sm" style={{color: "var(--text-muted)"}}>
               History
             </a>
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </nav>
         <main className="flex-1">{children}</main>
         <footer className="py-6 text-center text-xs" style={{color: "var(--text-muted)"}}>
-          <p>Recordings stay on your device. Nothing is uploaded.</p>
+          <p>720p · 2.5 Mbps · 1-hour limit · All local, nothing uploaded</p>
         </footer>
       </body>
     </html>

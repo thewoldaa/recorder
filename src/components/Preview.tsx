@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 interface PreviewProps {
   url: string;
   name: string;
+  streamerName: string;
   durationMs: number;
   onDownload: (name: string) => void;
   onNew: () => void;
@@ -17,7 +18,12 @@ function formatDuration(ms: number) {
   return `${m}:${String(sec).padStart(2, "0")}`;
 }
 
-export function Preview({ url, name: initialName, durationMs, onDownload, onNew }: PreviewProps) {
+function formatSize(bytes: number) {
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export function Preview({ url, name: initialName, streamerName, durationMs, onDownload, onNew }: PreviewProps) {
   const [name, setName] = useState(initialName);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -34,14 +40,29 @@ export function Preview({ url, name: initialName, durationMs, onDownload, onNew 
         className="w-full rounded-lg bg-black max-h-80"
       />
       <div className="flex items-center justify-between mt-4 gap-3 flex-wrap">
-        <div className="flex items-center gap-3">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="bg-transparent border" style={{border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: "0.375rem 0.75rem", fontSize: "0.875rem", outline: "none"}}
-          />
-          <span className="text-muted text-sm">{formatDuration(durationMs)}</span>
+        <div className="flex flex-col gap-1 min-w-0">
+          <div className="flex items-center gap-3">
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="bg-transparent border text-sm"
+              style={{
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius)",
+                padding: "0.375rem 0.75rem",
+                outline: "none",
+              }}
+            />
+            <span className="text-muted text-sm">{formatDuration(durationMs)}</span>
+          </div>
+          <div className="flex items-center gap-2 text-xs text-muted">
+            <span className="text-accent">{streamerName}</span>
+            <span>·</span>
+            <span>720p</span>
+            <span>·</span>
+            <span>~{formatSize(Math.round(durationMs / 60000) * 2 * 1024 * 1024)} estimated</span>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <button className="btn btn-primary" onClick={() => onDownload(name)}>
